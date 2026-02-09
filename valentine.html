@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family: Arial, sans-serif;
+    text-align:center;
+    transition:1s;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+    font-size:32px;
+}
+
+img{
+    width:260px;
+    border-radius:15px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    margin:15px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+#no{
+    background:#333;
+    color:white;
+    position:relative;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="loveSong">
+  <source src="Lover/03 Taylor Swift - Lover.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1 id="question">Diva~🐣, will you be my Valentine? ❤️</h1>
+
+    <!-- Cute puppy eyes GIF BEFORE yes -->
+    <img id="gif" src="https://media.giphy.com/media/2aw9gwZlltbdX92b4w/giphy.gif">
+
+    <br>
+
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 😢</button>
+</div>
+
+<script>
+
+let yesSize = 1;
+
+document.getElementById("no").addEventListener("mouseover", growYes);
+document.getElementById("no").addEventListener("touchstart", growYes);
+
+function growYes(){
+    let noBtn = document.getElementById("no");
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random()*80 + "%";
+    noBtn.style.top = Math.random()*80 + "%";
+
+    yesSize += 0.25;
+    document.getElementById("yes").style.transform = "scale(" + yesSize + ")";
+}
+
+document.getElementById("yes").addEventListener("click", sayYes);
+
+function sayYes(){
+
+    // Background turns red
+    document.body.style.background = "#ff1e56";
+
+    document.getElementById("question").innerHTML =
+    "YAY Divyanshi! You just made my whole year❤️";
+
+    document.getElementById("yes").style.display = "none";
+    document.getElementById("no").style.display = "none";
+
+    // Play song
+    let song = document.getElementById("loveSong");
+    song.play().catch(() => {
+        alert("Tap once anywhere, then press Yes again ❤️");
+    });
+
+    // Stop after 35 sec
+    setTimeout(() => {
+        song.pause();
+    }, 35000);
+
+    // Celebration GIF sequence (reliable)
+    let gifs = [
+        "https://media.giphy.com/media/111ebonMs90YLu/giphy.gif",
+        "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif",
+        "https://media.giphy.com/media/26FLdmIp6wJr91JAI/giphy.gif"
+    ];
+
+    let index = 0;
+
+    function changeGif(){
+        document.getElementById("gif").src = gifs[index];
+        index++;
+        if(index >= gifs.length){
+            index = 0;
+        }
+    }
+
+    changeGif(); // first change immediately
+    setInterval(changeGif, 2000);
+}
+
+</script>
+</body>
+</html>
